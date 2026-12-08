@@ -42,4 +42,30 @@ public class VehicleController {
 
         return this.repository.save(vehicle);
     }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+
+        if (!repository.existsById(id)){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Vehicle Not found");
+        }
+        repository.deleteById(id);
+    }
+
+    @PutMapping("/{id}")
+    public Vehicle update(@PathVariable Long id, @Valid @RequestBody VehicleRequest request) {
+
+        Vehicle vehicle = repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Vehicle Not found"));
+
+        if (repository.existsByPlateAndIdNot(request.plate(),id)){
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Vehicle already exists");
+        }
+
+        vehicle.update(request.brand(),request.model(),request.year(),
+                request.plate(),request.fuelType(),request.currentKm());
+
+        return repository.save(vehicle);
+    }
 }
