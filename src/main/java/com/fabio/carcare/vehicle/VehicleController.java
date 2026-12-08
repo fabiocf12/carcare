@@ -2,10 +2,7 @@ package com.fabio.carcare.vehicle;
 
 
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -29,5 +26,15 @@ public class VehicleController {
     @GetMapping("/{id}")
     public Vehicle getOne(@PathVariable Long id){
         return repository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Vehicle Not found"));
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Vehicle create(@RequestBody VehicleRequest request) {
+
+        Vehicle vehicle = new Vehicle(request.brand(),request.model(),request.year(),request.plate(),
+                request.fuelType(),request.currentKm());
+
+        return this.repository.save(vehicle);
     }
 }

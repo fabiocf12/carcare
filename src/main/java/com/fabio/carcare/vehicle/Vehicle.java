@@ -18,6 +18,15 @@ public class Vehicle {
 
     protected Vehicle() {}
 
+    public Vehicle(String brand, String model, int year, String plate, String fuelType, long currentKm) {
+        this.brand = brand;
+        this.model = model;
+        this.year = year;
+        this.plate = plate;
+        this.fuelType = fuelType;
+        this.currentKm = currentKm;
+    }
+
     public Long getId() {
         return id;
     }
