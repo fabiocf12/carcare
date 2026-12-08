@@ -33,6 +33,10 @@ public class VehicleController {
     @ResponseStatus(HttpStatus.CREATED)
     public Vehicle create(@Valid @RequestBody VehicleRequest request) {
 
+        if (repository.existsByPlate(request.plate())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Vehicle already exists");
+        }
+
         Vehicle vehicle = new Vehicle(request.brand(),request.model(),request.year(),request.plate(),
                 request.fuelType(),request.currentKm());
 
