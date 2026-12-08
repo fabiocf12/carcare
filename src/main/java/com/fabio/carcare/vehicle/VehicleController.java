@@ -1,6 +1,7 @@
 package com.fabio.carcare.vehicle;
 
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -30,7 +31,7 @@ public class VehicleController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Vehicle create(@RequestBody VehicleRequest request) {
+    public Vehicle create(@Valid @RequestBody VehicleRequest request) {
 
         Vehicle vehicle = new Vehicle(request.brand(),request.model(),request.year(),request.plate(),
                 request.fuelType(),request.currentKm());
