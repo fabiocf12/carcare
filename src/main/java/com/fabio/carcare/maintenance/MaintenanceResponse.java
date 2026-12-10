@@ -1,7 +1,5 @@
 package com.fabio.carcare.maintenance;
 
-import com.fabio.carcare.vehicle.Vehicle;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 

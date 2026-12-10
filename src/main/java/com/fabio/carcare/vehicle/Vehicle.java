@@ -36,6 +36,10 @@ public class Vehicle {
         this.currentKm = currentKm;
     }
 
+    public void updateCurrentKm(long km){
+        this.currentKm = km;
+    }
+
     public Long getId() {
         return id;
     }

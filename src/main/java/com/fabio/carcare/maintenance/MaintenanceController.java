@@ -1,27 +1,34 @@
 package com.fabio.carcare.maintenance;
 
-import com.fabio.carcare.vehicle.Vehicle;
+
 import com.fabio.carcare.vehicle.VehicleRepository;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
 
 @RestController
 public class MaintenanceController {
 
     private final MaintenanceRepository maintenanceRepository;
     private final VehicleRepository vehicleRepository;
+    private final MaintenanceService maintenanceService;
 
-    public MaintenanceController(MaintenanceRepository maintenanceRepository, VehicleRepository vehicleRepository) {
+    public MaintenanceController(MaintenanceRepository maintenanceRepository, VehicleRepository vehicleRepository, MaintenanceService maintenanceService) {
         this.maintenanceRepository = maintenanceRepository;
         this.vehicleRepository = vehicleRepository;
+        this.maintenanceService = maintenanceService;
+    }
+
+    private MaintenanceResponse maintenanceToResponse(Maintenance maintenance) {
+
+        return new MaintenanceResponse( maintenance.getId(),maintenance.getVehicle().getId(),
+                    maintenance.getType(),maintenance.getDescription(),maintenance.getDate(),maintenance.getKm(),
+                    maintenance.getCost(),maintenance.getWorkshop());
     }
 
     @GetMapping("/api/vehicles/{vehicleId}/maintenance-records")
@@ -32,16 +39,23 @@ public class MaintenanceController {
         }
 
         List <Maintenance> maintenancesList = maintenanceRepository.findByVehicleId(vehicleId);
+        List <MaintenanceResponse> responses = new ArrayList<>();
 
-        List<MaintenanceResponse> responses = new ArrayList<>();
-
-        for (Maintenance maintenance : maintenancesList) {
-            responses.add(new MaintenanceResponse( maintenance.getId(),maintenance.getVehicle().getId(),
-                    maintenance.getType(),maintenance.getDescription(),maintenance.getDate(),maintenance.getKm(),
-                    maintenance.getCost(),maintenance.getWorkshop())
-            );
+        for (Maintenance maintenance : maintenancesList){
+            responses.add(maintenanceToResponse(maintenance));
         }
         return responses;
+    }
+
+
+    @PostMapping("/api/vehicles/{vehicleId}/maintenance-records")
+    @ResponseStatus(HttpStatus.CREATED)
+    public MaintenanceResponse create(@PathVariable Long vehicleId,
+                                      @Valid @RequestBody MaintenanceRequest request) {
+
+        Maintenance maintenance = this.maintenanceService.create(vehicleId,request);
+
+        return maintenanceToResponse(maintenance);
     }
 
 }
