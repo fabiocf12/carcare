@@ -39,6 +39,15 @@ public class Maintenance {
         this.workshop = workshop;
     }
 
+    public void update(String type, String description, LocalDate date, long km, BigDecimal cost, String workshop) {
+        this.type = type;
+        this.description = description;
+        this.date = date;
+        this.km = km;
+        this.cost = cost;
+        this.workshop = workshop;
+    }
+
     public Long getId() {
         return id;
     }

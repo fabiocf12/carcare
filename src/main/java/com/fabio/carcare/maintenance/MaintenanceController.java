@@ -2,6 +2,7 @@ package com.fabio.carcare.maintenance;
 
 
 import com.fabio.carcare.vehicle.VehicleRepository;
+import com.sun.tools.javac.Main;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -54,6 +55,32 @@ public class MaintenanceController {
                                       @Valid @RequestBody MaintenanceRequest request) {
 
         Maintenance maintenance = this.maintenanceService.create(vehicleId,request);
+
+        return maintenanceToResponse(maintenance);
+    }
+
+    @DeleteMapping("/api/maintenance-records/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+
+        if (!maintenanceRepository.existsById(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Maintenance record not found");
+        }
+
+        maintenanceRepository.deleteById(id);
+    }
+
+    @PutMapping("/api/maintenance-records/{id}")
+    public MaintenanceResponse update(@PathVariable Long id,
+                                      @Valid @RequestBody MaintenanceRequest request) {
+
+        Maintenance maintenance = maintenanceRepository.findById(id).
+                orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Maintenance record not found"));
+
+        maintenance.update(request.type(),request.description(),request.date(),request.km(),
+                request.cost(),request.workshop());
+
+        maintenanceRepository.save(maintenance);
 
         return maintenanceToResponse(maintenance);
     }
