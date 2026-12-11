@@ -48,6 +48,13 @@ public class MaintenanceController {
         return responses;
     }
 
+    @GetMapping("/api/maintenance-records/{id}")
+    public MaintenanceResponse getOne(@PathVariable Long id) {
+        Maintenance maintenance = maintenanceRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Maintenance record not found"));
+
+        return maintenanceToResponse(maintenance);
+    }
 
     @PostMapping("/api/vehicles/{vehicleId}/maintenance-records")
     @ResponseStatus(HttpStatus.CREATED)
