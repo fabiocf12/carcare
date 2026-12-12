@@ -12,14 +12,13 @@ public class AppUser {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String email;
-    private String password;
-    private LocalDate registered;
+    private String password_hash;
 
     protected AppUser() {}
 
     public AppUser(String email, String password) {
         this.email = email;
-        this.password = password;
+        this.password_hash = password;
     }
 
     public Long getId() {
@@ -31,11 +30,7 @@ public class AppUser {
     }
 
     public String getPassword() {
-        return password;
-    }
-
-    public LocalDate getRegistered() {
-        return registered;
+        return password_hash;
     }
 
 }
