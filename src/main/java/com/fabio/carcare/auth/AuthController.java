@@ -28,4 +28,12 @@ public class AuthController {
         return new RegisterResponse(user.getId(),user.getEmail());
     }
 
+    @PostMapping("/api/auth/login")
+    @ResponseStatus(HttpStatus.OK)
+    public LoginResponse loginUser(@Valid @RequestBody LoginRequest request) {
+        String token = authService.loginUser(request);
+
+        return new LoginResponse(token);
+    }
+
 }
