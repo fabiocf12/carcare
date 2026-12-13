@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CarCare API</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      max-width: 560px;
+      margin: 12vh auto;
+      padding: 0 20px;
+      line-height: 1.5;
+      color: #1f2328;
+    }
+    h1 { margin-bottom: 4px; }
+    .status { color: #1a7f37; font-weight: 600; }
+    a { color: #0969da; }
+    code { background: #eff1f3; padding: 2px 6px; border-radius: 4px; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0d1117; color: #e6edf3; }
+      a { color: #58a6ff; }
+      code { background: #21262d; }
+      .status { color: #3fb950; }
+    }
+  </style>
+</head>
+<body>
+  <h1>CarCare API</h1>
+  <p class="status">&#9679; Running</p>
+  <p>REST API to track the maintenance and costs of your vehicles, built with Java, Spring Boot and PostgreSQL.</p>
+  <p>This is the backend service, so there is no web interface. See the
+    <a href="https://github.com/fabiocf12/carcare">README on GitHub</a>
+    for the endpoints and a quick example you can run with <code>curl</code>.</p>
+  <p><a href="/actuator/health">Health check</a></p>
+</body>
+</html>
