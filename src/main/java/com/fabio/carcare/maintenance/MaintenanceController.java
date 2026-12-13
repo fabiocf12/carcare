@@ -5,6 +5,8 @@ import com.fabio.carcare.vehicle.VehicleRepository;
 import com.sun.tools.javac.Main;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -33,9 +35,10 @@ public class MaintenanceController {
     }
 
     @GetMapping("/api/vehicles/{vehicleId}/maintenance-records")
-    public List<MaintenanceResponse> listByVehicle(@PathVariable Long vehicleId) {
+    public List<MaintenanceResponse> listByVehicle(@AuthenticationPrincipal Jwt jwt, @PathVariable Long vehicleId) {
+        Long userId = Long.valueOf(jwt.getSubject());
 
-        if (!vehicleRepository.existsById(vehicleId)){
+        if (!vehicleRepository.existsByIdAndOwnerId(vehicleId,userId)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Vehicle Not found");
         }
 
@@ -49,8 +52,10 @@ public class MaintenanceController {
     }
 
     @GetMapping("/api/maintenance-records/{id}")
-    public MaintenanceResponse getOne(@PathVariable Long id) {
-        Maintenance maintenance = maintenanceRepository.findById(id)
+    public MaintenanceResponse getOne( @AuthenticationPrincipal Jwt jwt,@PathVariable Long id) {
+        Long userId = Long.valueOf(jwt.getSubject());
+
+        Maintenance maintenance = maintenanceRepository.findByIdAndVehicleOwnerId(id,userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Maintenance record not found"));
 
         return maintenanceToResponse(maintenance);
@@ -58,19 +63,22 @@ public class MaintenanceController {
 
     @PostMapping("/api/vehicles/{vehicleId}/maintenance-records")
     @ResponseStatus(HttpStatus.CREATED)
-    public MaintenanceResponse create(@PathVariable Long vehicleId,
+    public MaintenanceResponse create( @AuthenticationPrincipal Jwt jwt,
+                                       @PathVariable Long vehicleId,
                                       @Valid @RequestBody MaintenanceRequest request) {
 
-        Maintenance maintenance = this.maintenanceService.create(vehicleId,request);
+        Long userId = Long.valueOf(jwt.getSubject());
+        Maintenance maintenance = this.maintenanceService.create(userId,vehicleId,request);
 
         return maintenanceToResponse(maintenance);
     }
 
     @DeleteMapping("/api/maintenance-records/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable Long id) {
+    public void delete( @AuthenticationPrincipal Jwt jwt,@PathVariable Long id) {
 
-        if (!maintenanceRepository.existsById(id)) {
+        Long userId = Long.valueOf(jwt.getSubject());
+        if (maintenanceRepository.findByIdAndVehicleOwnerId(id,userId).isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Maintenance record not found");
         }
 
@@ -78,10 +86,12 @@ public class MaintenanceController {
     }
 
     @PutMapping("/api/maintenance-records/{id}")
-    public MaintenanceResponse update(@PathVariable Long id,
+    public MaintenanceResponse update( @AuthenticationPrincipal Jwt jwt,
+                                       @PathVariable Long id,
                                       @Valid @RequestBody MaintenanceRequest request) {
 
-        Maintenance maintenance = maintenanceRepository.findById(id).
+        Long userId = Long.valueOf(jwt.getSubject());
+        Maintenance maintenance = maintenanceRepository.findByIdAndVehicleOwnerId(id,userId).
                 orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Maintenance record not found"));
 
         maintenance.update(request.type(),request.description(),request.date(),request.km(),

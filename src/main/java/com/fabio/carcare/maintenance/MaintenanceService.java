@@ -21,10 +21,10 @@ public class MaintenanceService {
     }
 
     @Transactional
-    public Maintenance create(Long vehicleId, MaintenanceRequest request) {
+    public Maintenance create(Long userId,Long vehicleId, MaintenanceRequest request) {
 
-        Vehicle vehicle = vehicleRepository.findById(vehicleId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Vehicle Not found"));
+        Vehicle vehicle = vehicleRepository.findByIdAndOwnerId(vehicleId, userId).
+                orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Vehicle Not found"));
 
         Maintenance maintenance = new Maintenance(vehicle, request.type(), request.description(),
                 request.date(), request.km(), request.cost(), request.workshop());

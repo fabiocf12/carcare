@@ -1,5 +1,6 @@
 package com.fabio.carcare.maintenance;
 
+import com.fabio.carcare.user.AppUser;
 import com.fabio.carcare.vehicle.Vehicle;
 import com.fabio.carcare.vehicle.VehicleRepository;
 import org.junit.jupiter.api.Test;
@@ -34,18 +35,22 @@ class MaintenanceServiceTest {
 
     @Test
     void create_updatesVehicleKm_whenMaintenanceKmIsHigher() {
+
         // prepare
-        Vehicle vehicle = new Vehicle("BMW", "320d", 2018, "AA-11-BB", "Diesel", 100000);
+        AppUser owner = new AppUser("a@b.com", "hash");
+
+        Vehicle vehicle = new Vehicle(owner,"BMW","320d", 2018, "AA-11-BB", "Diesel", 100000);
+
         MaintenanceRequest request = new MaintenanceRequest(
                 "TIRES", "Pneus novos", LocalDate.of(2026, 12, 10),
                 120000L, new BigDecimal("400.00"), "Pneus Express");
 
-        when(vehicleRepository.findById(1L)).thenReturn(Optional.of(vehicle));
+        when(vehicleRepository.findByIdAndOwnerId(1L, 10L)).thenReturn(Optional.of(vehicle));
         when(maintenanceRepository.save(any(Maintenance.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         // execute
-        Maintenance result = maintenanceService.create(1L, request);
+        Maintenance result = maintenanceService.create(10L,1L, request);
 
         // verify
         assertThat(vehicle.getCurrentKm()).isEqualTo(120000);
@@ -56,17 +61,21 @@ class MaintenanceServiceTest {
     void create_doesNotUpdateVehicleKm_whenMaintenanceKmIsLower() {
 
         // prepare
-        Vehicle vehicle = new Vehicle("BMW", "320d", 2018, "AA-11-BB", "Diesel", 100000);
+
+        AppUser owner = new AppUser("a@b.com", "hash");
+
+        Vehicle vehicle = new Vehicle(owner,"BMW", "320d", 2018, "AA-11-BB", "Diesel", 100000);
+
         MaintenanceRequest request = new MaintenanceRequest(
                 "TIRES", "Pneus novos", LocalDate.of(2026, 12, 10),
                 50000L, new BigDecimal("400.00"), "Pneus Express");
 
-        when(vehicleRepository.findById(1L)).thenReturn(Optional.of(vehicle));
+        when(vehicleRepository.findByIdAndOwnerId(1L, 10L)).thenReturn(Optional.of(vehicle));
         when(maintenanceRepository.save(any(Maintenance.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         // execute
-        Maintenance result = maintenanceService.create(1L, request);
+        Maintenance result = maintenanceService.create(10L,1L, request);
 
         // verify
         assertThat(vehicle.getCurrentKm()).isEqualTo(100000);
@@ -80,10 +89,10 @@ class MaintenanceServiceTest {
                 "TIRES", "Pneus novos", LocalDate.of(2026, 12, 10),
                 50000L, new BigDecimal("400.00"), "Pneus Express");
 
-        when(vehicleRepository.findById(999L)).thenReturn(Optional.empty());
+        when(vehicleRepository.findByIdAndOwnerId(999L, 10L)).thenReturn(Optional.empty());
 
         ResponseStatusException ex = assertThrows(ResponseStatusException.class,
-                () -> maintenanceService.create(999L, request));
+                () -> maintenanceService.create(10L,999L, request));
         assertThat(ex.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
 
         verify(maintenanceRepository, never()).save(any());
@@ -92,18 +101,20 @@ class MaintenanceServiceTest {
     @Test
     void create_returnsMaintenanceWithRequestData() {
 
-        Vehicle vehicle = new Vehicle("BMW", "320d", 2018, "AA-11-BB", "Diesel", 100000);
+        AppUser owner = new AppUser("a@b.com", "hash");
+
+        Vehicle vehicle = new Vehicle(owner,"BMW", "320d", 2018, "AA-11-BB", "Diesel", 100000);
 
         MaintenanceRequest request = new MaintenanceRequest(
                 "TIRES", "Pneus novos", LocalDate.of(2026, 12, 10),
                 50000L, new BigDecimal("400.00"), "Pneus Express");
 
-        when(vehicleRepository.findById(1L)).thenReturn(Optional.of(vehicle));
+        when(vehicleRepository.findByIdAndOwnerId(1L,10L)).thenReturn(Optional.of(vehicle));
         when(maintenanceRepository.save(any(Maintenance.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
 
-        Maintenance result = maintenanceService.create(1L, request);
+        Maintenance result = maintenanceService.create(10L,1L, request);
 
         assertThat(result.getType()).isEqualTo(request.type());
         assertThat(result.getDescription()).isEqualTo(request.description());
