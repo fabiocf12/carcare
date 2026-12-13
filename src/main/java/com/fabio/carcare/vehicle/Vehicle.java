@@ -1,5 +1,6 @@
 package com.fabio.carcare.vehicle;
 
+import com.fabio.carcare.user.AppUser;
 import jakarta.persistence.*;
 
 @Entity
@@ -9,6 +10,11 @@ public class Vehicle {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "owner_id")
+    private AppUser owner;
+
     private String brand;
     private String model;
     private int year;
@@ -16,9 +22,11 @@ public class Vehicle {
     private String fuelType;
     private long currentKm;
 
+
     protected Vehicle() {}
 
-    public Vehicle(String brand, String model, int year, String plate, String fuelType, long currentKm) {
+    public Vehicle(AppUser owner ,String brand,String model, int year, String plate, String fuelType, long currentKm) {
+        this.owner = owner;
         this.brand = brand;
         this.model = model;
         this.year = year;
@@ -43,6 +51,8 @@ public class Vehicle {
     public Long getId() {
         return id;
     }
+
+    public AppUser getOwner() {return owner;}
 
     public String getBrand() {
         return brand;
