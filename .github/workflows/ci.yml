@@ -43,3 +43,5 @@ jobs:
 
       - name: Build and run tests
         run: mvn -B verify
+        env:
+          JWT_SECRET: DZjprsUweH6TGynSNcjnQa3npu7hWCY/AtfgfbZ7knzKIr0ZsJX1TfOcJbSSdzfh

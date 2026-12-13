@@ -2,8 +2,6 @@ package com.fabio.carcare.user;
 
 import jakarta.persistence.*;
 
-import java.time.LocalDate;
-
 @Entity
 @Table(name = "users")
 public class AppUser {
@@ -29,7 +27,7 @@ public class AppUser {
         return email;
     }
 
-    public String getPassword() {
+    public String getPassword_hash() {
         return password_hash;
     }
 
