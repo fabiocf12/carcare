@@ -17,17 +17,18 @@ REST API to track the maintenance and costs of your vehicles. Each user register
 - Registering a maintenance record with higher mileage updates the vehicle's current mileage (single transaction)
 - Request validation with clear HTTP status codes (`400`, `401`, `404`, `409`)
 - Database schema managed with versioned migrations
+- View vehicle statistics (total maintenance costs, cost per km and yearly spending)
 
 ## Tech stack
 
-| Area | Technology |
-|---|---|
-| Language / framework | Java 21, Spring Boot 4 |
-| Persistence | Spring Data JPA (Hibernate), PostgreSQL 16, Flyway |
-| Security | Spring Security, JWT (HS256, 1 hour expiry) |
-| Testing | JUnit 5, Mockito |
+| Area | Technology                                                 |
+|---|------------------------------------------------------------|
+| Language / framework | Java 21, Spring Boot 4                                     |
+| Persistence | Spring Data JPA (Hibernate), PostgreSQL 16, Flyway         |
+| Security | Spring Security, JWT (HS256, 1 hour expiry)                |
+| Testing | JUnit 5, Mockito, Testcontainers                                          |
 | Delivery | Docker (multi-stage build), Docker Compose, GitHub Actions |
-| Hosting | Render (app), Neon (PostgreSQL) |
+| Hosting | Render (app), Neon (PostgreSQL)                            |
 
 ## Architecture
 
@@ -62,6 +63,7 @@ git push --+-- GitHub Actions: build and tests
 | GET | `/api/vehicles/{vehicleId}/maintenance-records` | List a vehicle's maintenance records |
 | POST | `/api/vehicles/{vehicleId}/maintenance-records` | Add a maintenance record |
 | GET / PUT / DELETE | `/api/maintenance-records/{id}` | Read, update or delete a record |
+| GET | `/api/vehicles/{vehicleId}/stats` | Get vehicle maintenance statistics |
 | GET | `/actuator/health` | Health check (public) |
 
 Everything except `/api/auth/**` and `/actuator/health` requires the header `Authorization: Bearer <token>`.
@@ -114,7 +116,7 @@ To run only the database and start the app from your IDE, use `docker compose up
 ./mvnw test
 ```
 
-Unit tests cover the maintenance service business rules (mileage update, missing vehicle) using Mockito. On every push, GitHub Actions builds the project and runs the tests against a temporary PostgreSQL service. Deployment happens on Render, which builds the image from the `Dockerfile`.
+Unit tests cover the maintenance service business rules (mileage update, missing vehicle) using Mockito. Integration tests use Testcontainers to run against PostgreSQL and verify application behavior, including authentication, CRUD operations and data ownership. On every push, GitHub Actions builds the project and runs the tests. Deployment happens on Render, which builds the image from the `Dockerfile`.
 
 ## Design decisions
 
@@ -129,4 +131,4 @@ Unit tests cover the maintenance service business rules (mileage update, missing
 
 - License plates are unique across the whole system.
 - No refresh tokens; tokens expire after one hour.
-- Planned: statistics (cost per km, yearly spending), service reminders by mileage or date, and integration tests with Testcontainers.
+- Planned: service reminders by mileage or date.
