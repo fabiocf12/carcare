@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MvcResult;
-import org.testcontainers.shaded.com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.util.UUID;
 
@@ -24,7 +24,7 @@ public class VehicleIntegrationTest extends AbstractIntegrationTest{
     @Test
     void shouldReturn200WhenGettingVehiclesWithAuthentication() throws Exception {
 
-        String email = "test-" + UUID.randomUUID() + "example@gmail.com";
+        String email = "test-" + UUID.randomUUID() + "@example.com";
         String password = "Test-password-123!";
 
         String requestBody = """
@@ -46,10 +46,10 @@ public class VehicleIntegrationTest extends AbstractIntegrationTest{
                 .andReturn();
 
         String reponse = loginResult.getResponse().getContentAsString();
-        String token = new ObjectMapper().
-                readTree(reponse).
-                get("token")
-                .asText();
+        String token = new JsonMapper()
+                .readTree(reponse)
+                .get("token")
+                .asString();
 
         mockMvc.perform(get("/api/vehicles")
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + token))
@@ -59,7 +59,7 @@ public class VehicleIntegrationTest extends AbstractIntegrationTest{
     @Test
     void shouldReturn409WhenRegistingWitSameEmail() throws Exception {
 
-        String email = "test-" + UUID.randomUUID() + "example@gmail.com";
+        String email = "test-" + UUID.randomUUID() + "@example.com";
         String password = "Test-password-123!";
 
         String requestBody = """
