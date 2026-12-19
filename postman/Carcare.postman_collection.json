@@ -252,7 +252,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"type\": \"OIL\",\r\n  \"description\": \"Changed OIL\",\r\n  \"date\": \"2026-12-10\",\r\n  \"km\": 32000,\r\n  \"cost\": 765.00,\r\n  \"workshop\": \"\"\r\n}",
+              "raw": "{\r\n  \"type\": \"OIL_CHANGED\",\r\n  \"description\": \"Changed OIL\",\r\n  \"date\": \"2026-12-10\",\r\n  \"km\": 32000,\r\n  \"cost\": 765.00,\r\n  \"workshop\": \"\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -367,7 +367,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"email\": \"example@gmail.com\",\r\n    \"password\": \"example123\"\r\n\r\n}",
+              "raw": "{\r\n    \"email\": \"admin@gmail.com\",\r\n    \"password\": \"admin123\"\r\n\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -424,6 +424,137 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "ServiceRules",
+      "item": [
+        {
+          "name": "Get Vehicle Service Rules",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles/{vehicleId}/service-rules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicles",
+                "{vehicleId}",
+                "service-rules"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Vehicle Service Rule",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0ll9}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"type\": \"OIL_CHANGE\",\r\n    \"intervalKm\": 15000,\r\n    \"intervalMonths\": 12\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles/{vehicleId}/service-rules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicles",
+                "{vehicleId}",
+                "service-rules"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete vehicle Service Rule",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/service-rules/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "service-rules",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reminders",
+      "item": [
+        {
+          "name": "Get Vehicle Reminders",
+          "request": {
+            "auth": {
+              "type": "bearer"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles/{vehicleId}/reminders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicles",
+                "{vehicleId}",
+                "reminders"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [
@@ -441,6 +572,18 @@
     },
     {
       "key": "json_web_token_18x7",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_03sd",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0ll9",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_04as",
       "secret": true
     }
   ]
