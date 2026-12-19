@@ -8,5 +8,5 @@ import jakarta.validation.constraints.PositiveOrZero;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-public record MaintenanceRequest(@NotBlank String type, String description, @NotNull LocalDate date, @PositiveOrZero Long km, @Positive BigDecimal cost, String workshop) {
+public record MaintenanceRequest(@NotNull MaintenanceType type, String description, @NotNull LocalDate date, @PositiveOrZero Long km, @Positive BigDecimal cost, String workshop) {
 }

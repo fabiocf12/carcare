@@ -1,7 +1,9 @@
 package com.fabio.carcare.servicerule;
 
+import com.fabio.carcare.maintenance.MaintenanceType;
 import com.fabio.carcare.vehicle.Vehicle;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "service_rules")
@@ -15,13 +17,14 @@ public class ServiceRule {
     @JoinColumn(name = "vehicle_id")
     private Vehicle vehicle;
 
-    private String type;
+    @Enumerated(EnumType.STRING)
+    private MaintenanceType type;
     private Long intervalKm;
     private Long intervalMonths;
 
     protected ServiceRule() {}
 
-    public ServiceRule(Vehicle vehicle, String type, Long intervalKm, Long intervalMonths) {
+    public ServiceRule(Vehicle vehicle, MaintenanceType type, Long intervalKm, Long intervalMonths) {
         this.vehicle = vehicle;
         this.type = type;
         this.intervalKm = intervalKm;
@@ -36,7 +39,7 @@ public class ServiceRule {
         return vehicle;
     }
 
-    public String getType() {
+    public MaintenanceType getType() {
         return type;
     }
 

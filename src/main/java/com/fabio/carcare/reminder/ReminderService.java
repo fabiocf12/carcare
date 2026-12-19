@@ -1,5 +1,6 @@
 package com.fabio.carcare.reminder;
 
+import com.fabio.carcare.maintenance.MaintenanceType;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
@@ -16,7 +17,6 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -51,7 +51,7 @@ public class ReminderService {
         List<ServiceRule> rules = serviceRuleRepository.findByVehicleId(vehicleId);
         List<Maintenance> maintenances = maintenanceRepository.findByVehicleId(vehicleId);
 
-        Map<String, List<Maintenance>> maintenanceByType = groupByType(maintenances);
+        Map<MaintenanceType, List<Maintenance>> maintenanceByType = groupByType(maintenances);
 
         LocalDate today = LocalDate.now(clock);
 
@@ -62,11 +62,9 @@ public class ReminderService {
     }
 
 
-    private Map<String, List<Maintenance>> groupByType(List<Maintenance> maintenances) {
+    private Map<MaintenanceType, List<Maintenance>> groupByType(List<Maintenance> maintenances) {
         return maintenances.stream()
-                .collect(Collectors.groupingBy(
-                        m -> m.getType().trim().toLowerCase(Locale.ROOT)
-                ));
+                .collect(Collectors.groupingBy(Maintenance::getType));
     }
 
     private Maintenance getLastMaintenance(List<Maintenance> maintenances) {
@@ -75,11 +73,10 @@ public class ReminderService {
                 .orElse(null);
     }
 
-    private ReminderResponse createReminder(ServiceRule rule, Map<String, List<Maintenance>> maintenanceByType,
+    private ReminderResponse createReminder(ServiceRule rule, Map<MaintenanceType, List<Maintenance>> maintenanceByType,
                                             Vehicle vehicle, LocalDate today) {
-        String type = rule.getType().trim().toLowerCase(Locale.ROOT);
 
-        List<Maintenance> matching = maintenanceByType.getOrDefault(type, List.of());
+        List<Maintenance> matching = maintenanceByType.getOrDefault(rule.getType(), List.of());
 
         Maintenance lastMaintenance = getLastMaintenance(matching);
 

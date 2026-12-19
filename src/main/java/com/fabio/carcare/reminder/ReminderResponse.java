@@ -1,9 +1,11 @@
 package com.fabio.carcare.reminder;
 
+import com.fabio.carcare.maintenance.MaintenanceType;
+
 import java.time.LocalDate;
 
 public record ReminderResponse(
-        String type,
+        MaintenanceType type,
         ReminderStatus status,
         LocalDate lastMaintenanceDate,
         Long lastMaintenanceKm,

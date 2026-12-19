@@ -1,9 +1,11 @@
 package com.fabio.carcare.servicerule;
 
+import com.fabio.carcare.maintenance.MaintenanceType;
+
 public record ServiceRuleResponse(
         Long id,
         Long vehicleId,
-        String type,
+        MaintenanceType type,
         Long intervalKm,
         Long intervalMonths
 ) {}

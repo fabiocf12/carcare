@@ -53,7 +53,7 @@ public class StatsService {
                         m -> m.getDate().getYear(),
                         Collectors.reducing(BigDecimal.ZERO, Maintenance::getCost, BigDecimal::add)));
 
-        Map<String, BigDecimal> costByType = maintenances.stream()
+        Map<MaintenanceType, BigDecimal> costByType = maintenances.stream()
                 .collect(Collectors.groupingBy(
                         Maintenance::getType,
                         Collectors.reducing(BigDecimal.ZERO, Maintenance::getCost, BigDecimal::add)));
