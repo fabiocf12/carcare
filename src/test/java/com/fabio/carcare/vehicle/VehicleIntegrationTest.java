@@ -1,6 +1,7 @@
-package com.fabio.carcare;
+package com.fabio.carcare.vehicle;
 
 
+import com.fabio.carcare.AbstractIntegrationTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -15,73 +16,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-public class VehicleIntegrationTest extends AbstractIntegrationTest{
-
-
-    private String registerAndLogin() throws Exception {
-
-        String email = "test-" + UUID.randomUUID() + "@example.com";
-        String password = "Test-password-123!";
-
-        String requestBody = """
-               {
-                    "email": "%s",
-                    "password": "%s"
-               }
-               """.formatted(email, password);
-
-        mockMvc.perform(post("/api/auth/register")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(requestBody))
-                .andExpect(status().isCreated());
-
-        MvcResult loginResult = mockMvc.perform(post("/api/auth/login")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(requestBody))
-                .andExpect(status().isOk())
-                .andReturn();
-
-        String response = loginResult.getResponse().getContentAsString();
-        String token = new JsonMapper()
-                .readTree(response)
-                .get("token")
-                .asString();
-
-        return token;
-    }
-
-    private Long createVehicleAndGetId(String token) throws Exception {
-
-        String plate = "AA-" + UUID.randomUUID()
-                .toString()
-                .substring(0, 4)
-                .toUpperCase() + "-AA";
-
-        String requestBody = """
-        {
-            "brand": "BMW",
-            "model": "320d",
-            "year": 2020,
-            "plate": "%s",
-            "fuelType": "DIESEL",
-            "currentKm": 80000
-        }
-        """.formatted(plate);
-
-        MvcResult result = mockMvc.perform(post("/api/vehicles")
-                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(requestBody))
-                .andExpect(status().isCreated())
-                .andReturn();
-
-        String response = result.getResponse().getContentAsString();
-
-        return new JsonMapper()
-                .readTree(response)
-                .get("id")
-                .asLong();
-    }
+public class VehicleIntegrationTest extends AbstractIntegrationTest {
 
     private Long createMaintenanceAndGetId(String token, Long vehicleId, String type, LocalDate date,long km,BigDecimal cost) throws Exception{
 
