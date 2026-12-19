@@ -42,7 +42,7 @@ class MaintenanceServiceTest {
         Vehicle vehicle = new Vehicle(owner,"BMW","320d", 2018, "AA-11-BB", "Diesel", 100000);
 
         MaintenanceRequest request = new MaintenanceRequest(
-                "TIRES", "Pneus novos", LocalDate.of(2026, 12, 10),
+                MaintenanceType.TIRES, "Pneus novos", LocalDate.of(2026, 12, 10),
                 120000L, new BigDecimal("400.00"), "Pneus Express");
 
         when(vehicleRepository.findByIdAndOwnerId(1L, 10L)).thenReturn(Optional.of(vehicle));
@@ -67,7 +67,7 @@ class MaintenanceServiceTest {
         Vehicle vehicle = new Vehicle(owner,"BMW", "320d", 2018, "AA-11-BB", "Diesel", 100000);
 
         MaintenanceRequest request = new MaintenanceRequest(
-                "TIRES", "Pneus novos", LocalDate.of(2026, 12, 10),
+                MaintenanceType.TIRES, "Pneus novos", LocalDate.of(2026, 12, 10),
                 50000L, new BigDecimal("400.00"), "Pneus Express");
 
         when(vehicleRepository.findByIdAndOwnerId(1L, 10L)).thenReturn(Optional.of(vehicle));
@@ -86,7 +86,7 @@ class MaintenanceServiceTest {
     void create_throwsNotFound_whenVehicleDoesNotExist() {
 
         MaintenanceRequest request = new MaintenanceRequest(
-                "TIRES", "Pneus novos", LocalDate.of(2026, 12, 10),
+                MaintenanceType.TIRES, "Pneus novos", LocalDate.of(2026, 12, 10),
                 50000L, new BigDecimal("400.00"), "Pneus Express");
 
         when(vehicleRepository.findByIdAndOwnerId(999L, 10L)).thenReturn(Optional.empty());
@@ -106,7 +106,7 @@ class MaintenanceServiceTest {
         Vehicle vehicle = new Vehicle(owner,"BMW", "320d", 2018, "AA-11-BB", "Diesel", 100000);
 
         MaintenanceRequest request = new MaintenanceRequest(
-                "TIRES", "Pneus novos", LocalDate.of(2026, 12, 10),
+                MaintenanceType.TIRES, "Pneus novos", LocalDate.of(2026, 12, 10),
                 50000L, new BigDecimal("400.00"), "Pneus Express");
 
         when(vehicleRepository.findByIdAndOwnerId(1L,10L)).thenReturn(Optional.of(vehicle));

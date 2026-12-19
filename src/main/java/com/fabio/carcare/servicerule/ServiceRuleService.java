@@ -33,14 +33,12 @@ public class ServiceRuleService {
                     HttpStatus.BAD_REQUEST, "At least one interval must be provided");
         }
 
-        String type = request.type().trim().toUpperCase(Locale.ROOT);
-
-        if (serviceRuleRepository.existsByVehicleIdAndType(vehicleId, type)) {
+        if (serviceRuleRepository.existsByVehicleIdAndType(vehicleId, request.type())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Service Rule already exists");
         }
 
         ServiceRule serviceRule = new ServiceRule(
-                vehicle,type,request.intervalKm(),request.intervalMonths());
+                vehicle,request.type(),request.intervalKm(),request.intervalMonths());
 
         ServiceRule saved = serviceRuleRepository.save(serviceRule);
 

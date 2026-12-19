@@ -3,6 +3,7 @@ package com.fabio.carcare.reminder;
 
 import com.fabio.carcare.maintenance.Maintenance;
 import com.fabio.carcare.maintenance.MaintenanceRepository;
+import com.fabio.carcare.maintenance.MaintenanceType;
 import com.fabio.carcare.servicerule.ServiceRule;
 import com.fabio.carcare.servicerule.ServiceRuleRepository;
 import com.fabio.carcare.user.AppUser;
@@ -65,7 +66,7 @@ class ReminderServiceTest {
         Vehicle vehicle = new Vehicle(owner,"Renault","Megane",
                 2013,"27-QZ-49","Diesel",183000);
 
-        ServiceRule serviceRule = new ServiceRule(vehicle,"oil",15000L,12L);
+        ServiceRule serviceRule = new ServiceRule(vehicle, MaintenanceType.OIL_CHANGE,15000L,12L);
 
         when(vehicleRepository.findByIdAndOwnerId(1L,1L)).thenReturn(Optional.of(vehicle));
         when(serviceRuleRepository.findByVehicleId(1L)).thenReturn(List.of(serviceRule));
@@ -91,8 +92,8 @@ class ReminderServiceTest {
         Vehicle vehicle = new Vehicle(owner,"Renault","Megane",
                 2013,"27-QZ-49","Diesel",100000);
 
-        Maintenance maintenance = new Maintenance(vehicle,"TIRES","changed tires", LocalDate.of(2026,6,1),90000,new BigDecimal("756.00"),"AutoRepair");
-        ServiceRule serviceRule = new ServiceRule(vehicle,"oil",15000L,12L);
+        Maintenance maintenance = new Maintenance(vehicle,MaintenanceType.TIRES,"changed tires", LocalDate.of(2026,6,1),90000,new BigDecimal("756.00"),"AutoRepair");
+        ServiceRule serviceRule = new ServiceRule(vehicle,MaintenanceType.OIL_CHANGE,15000L,12L);
 
         when(vehicleRepository.findByIdAndOwnerId(1L,1L)).thenReturn(Optional.of(vehicle));
         when(serviceRuleRepository.findByVehicleId(1L)).thenReturn(List.of(serviceRule));
@@ -116,8 +117,8 @@ class ReminderServiceTest {
         Vehicle vehicle = new Vehicle(owner,"Renault","Megane",
                 2013,"27-QZ-49","Diesel",100000);
 
-        Maintenance maintenance = new Maintenance(vehicle,"oIl","changed oil", LocalDate.of(2026,6,1),90000,new BigDecimal("756.00"),"AutoRepair");
-        ServiceRule serviceRule = new ServiceRule(vehicle,"oil",15000L,12L);
+        Maintenance maintenance = new Maintenance(vehicle,MaintenanceType.OIL_CHANGE,"changed oil", LocalDate.of(2026,6,1),90000,new BigDecimal("756.00"),"AutoRepair");
+        ServiceRule serviceRule = new ServiceRule(vehicle,MaintenanceType.OIL_CHANGE,15000L,12L);
 
         when(vehicleRepository.findByIdAndOwnerId(1L,1L)).thenReturn(Optional.of(vehicle));
         when(serviceRuleRepository.findByVehicleId(1L)).thenReturn(List.of(serviceRule));
@@ -142,8 +143,8 @@ class ReminderServiceTest {
         Vehicle vehicle = new Vehicle(owner,"Renault","Megane",
                 2013,"27-QZ-49","Diesel",104500);
 
-        Maintenance maintenance = new Maintenance(vehicle,"oIl","changed oil", LocalDate.of(2026,6,1),90000,new BigDecimal("756.00"),"AutoRepair");
-        ServiceRule serviceRule = new ServiceRule(vehicle,"oil",15000L,12L);
+        Maintenance maintenance = new Maintenance(vehicle,MaintenanceType.OIL_CHANGE,"changed oil", LocalDate.of(2026,6,1),90000,new BigDecimal("756.00"),"AutoRepair");
+        ServiceRule serviceRule = new ServiceRule(vehicle,MaintenanceType.OIL_CHANGE,15000L,12L);
 
         when(vehicleRepository.findByIdAndOwnerId(1L,1L)).thenReturn(Optional.of(vehicle));
         when(serviceRuleRepository.findByVehicleId(1L)).thenReturn(List.of(serviceRule));
@@ -167,8 +168,8 @@ class ReminderServiceTest {
         Vehicle vehicle = new Vehicle(owner,"Renault","Megane",
                 2013,"27-QZ-49","Diesel",90000);
 
-        Maintenance maintenance = new Maintenance(vehicle,"oIl","changed oil", LocalDate.of(2026,01,17),90000,new BigDecimal("756.00"),"AutoRepair");
-        ServiceRule serviceRule = new ServiceRule(vehicle,"oil",null,12L);
+        Maintenance maintenance = new Maintenance(vehicle,MaintenanceType.OIL_CHANGE,"changed oil", LocalDate.of(2026, 1,17),90000,new BigDecimal("756.00"),"AutoRepair");
+        ServiceRule serviceRule = new ServiceRule(vehicle,MaintenanceType.OIL_CHANGE,null,12L);
 
         when(vehicleRepository.findByIdAndOwnerId(1L,1L)).thenReturn(Optional.of(vehicle));
         when(serviceRuleRepository.findByVehicleId(1L)).thenReturn(List.of(serviceRule));
@@ -179,9 +180,9 @@ class ReminderServiceTest {
 
         assertThat(reminder.status()).isEqualTo(ReminderStatus.DUE_SOON);
         assertThat(reminder.lastMaintenanceKm()).isEqualTo(90000L);
-        assertThat(reminder.lastMaintenanceDate()).isEqualTo(LocalDate.of(2026,01,17));
+        assertThat(reminder.lastMaintenanceDate()).isEqualTo(LocalDate.of(2026, 1,17));
         assertThat(reminder.nextDueKm()).isNull();
-        assertThat(reminder.nextDueDate()).isEqualTo(LocalDate.of(2027,01,17));
+        assertThat(reminder.nextDueDate()).isEqualTo(LocalDate.of(2027, 1,17));
     }
 
     @Test
@@ -192,8 +193,8 @@ class ReminderServiceTest {
         Vehicle vehicle = new Vehicle(owner,"Renault","Megane",
                 2013,"27-QZ-49","Diesel",105000);
 
-        Maintenance maintenance = new Maintenance(vehicle,"oIl","changed oil", LocalDate.of(2026,6,1),90000,new BigDecimal("756.00"),"AutoRepair");
-        ServiceRule serviceRule = new ServiceRule(vehicle,"oil",15000L,12L);
+        Maintenance maintenance = new Maintenance(vehicle,MaintenanceType.OIL_CHANGE,"changed oil", LocalDate.of(2026,6,1),90000,new BigDecimal("756.00"),"AutoRepair");
+        ServiceRule serviceRule = new ServiceRule(vehicle,MaintenanceType.OIL_CHANGE,15000L,12L);
 
         when(vehicleRepository.findByIdAndOwnerId(1L,1L)).thenReturn(Optional.of(vehicle));
         when(serviceRuleRepository.findByVehicleId(1L)).thenReturn(List.of(serviceRule));
@@ -217,8 +218,8 @@ class ReminderServiceTest {
         Vehicle vehicle = new Vehicle(owner,"Renault","Megane",
                 2013,"27-QZ-49","Diesel",90000);
 
-        Maintenance maintenance = new Maintenance(vehicle,"oIl","changed oil", LocalDate.of(2025,12,1),90000,new BigDecimal("756.00"),"AutoRepair");
-        ServiceRule serviceRule = new ServiceRule(vehicle,"oil",null,12L);
+        Maintenance maintenance = new Maintenance(vehicle,MaintenanceType.OIL_CHANGE,"changed oil", LocalDate.of(2025,12,1),90000,new BigDecimal("756.00"),"AutoRepair");
+        ServiceRule serviceRule = new ServiceRule(vehicle,MaintenanceType.OIL_CHANGE,null,12L);
 
         when(vehicleRepository.findByIdAndOwnerId(1L,1L)).thenReturn(Optional.of(vehicle));
         when(serviceRuleRepository.findByVehicleId(1L)).thenReturn(List.of(serviceRule));
@@ -242,10 +243,10 @@ class ReminderServiceTest {
         Vehicle vehicle = new Vehicle(owner,"Renault","Megane",
                 2013,"27-QZ-49","Diesel",100000);
 
-        Maintenance maintenance = new Maintenance(vehicle,"OIL","changed oil", LocalDate.of(2025,6,1),70000,new BigDecimal("756.00"),"AutoRepair");
-        Maintenance maintenance2 = new Maintenance(vehicle,"OIL","changed oil", LocalDate.of(2026,6,1),90000,new BigDecimal("756.00"),"AutoRepair");
+        Maintenance maintenance = new Maintenance(vehicle,MaintenanceType.OIL_CHANGE,"changed oil", LocalDate.of(2025,6,1),70000,new BigDecimal("756.00"),"AutoRepair");
+        Maintenance maintenance2 = new Maintenance(vehicle,MaintenanceType.OIL_CHANGE,"changed oil", LocalDate.of(2026,6,1),90000,new BigDecimal("756.00"),"AutoRepair");
 
-        ServiceRule serviceRule = new ServiceRule(vehicle,"oil",15000L,12L);
+        ServiceRule serviceRule = new ServiceRule(vehicle,MaintenanceType.OIL_CHANGE,15000L,12L);
 
         when(vehicleRepository.findByIdAndOwnerId(1L,1L)).thenReturn(Optional.of(vehicle));
         when(serviceRuleRepository.findByVehicleId(1L)).thenReturn(List.of(serviceRule));

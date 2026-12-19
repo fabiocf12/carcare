@@ -18,7 +18,9 @@ public class Maintenance {
     @JoinColumn(name = "vehicle_id")
     private Vehicle vehicle;
 
-    private String type;
+    @Enumerated(EnumType.STRING)
+    private MaintenanceType type;
+
     private String description;
     private LocalDate date;
     private long km;
@@ -29,7 +31,7 @@ public class Maintenance {
     protected Maintenance() {
     }
 
-    public Maintenance(Vehicle vehicle, String type, String description, LocalDate date, long km, BigDecimal cost, String workshop) {
+    public Maintenance(Vehicle vehicle, MaintenanceType type, String description, LocalDate date, long km, BigDecimal cost, String workshop) {
         this.vehicle = vehicle;
         this.type = type;
         this.description = description;
@@ -39,7 +41,7 @@ public class Maintenance {
         this.workshop = workshop;
     }
 
-    public void update(String type, String description, LocalDate date, long km, BigDecimal cost, String workshop) {
+    public void update(MaintenanceType type, String description, LocalDate date, long km, BigDecimal cost, String workshop) {
         this.type = type;
         this.description = description;
         this.date = date;
@@ -56,7 +58,7 @@ public class Maintenance {
         return vehicle;
     }
 
-    public String getType() {
+    public MaintenanceType getType() {
         return type;
     }
 

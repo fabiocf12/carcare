@@ -2,6 +2,7 @@ package com.fabio.carcare.vehicle;
 
 
 import com.fabio.carcare.AbstractIntegrationTest;
+import com.fabio.carcare.maintenance.MaintenanceType;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -18,7 +19,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 public class VehicleIntegrationTest extends AbstractIntegrationTest {
 
-    private Long createMaintenanceAndGetId(String token, Long vehicleId, String type, LocalDate date,long km,BigDecimal cost) throws Exception{
+    private Long createMaintenanceAndGetId(String token, Long vehicleId, MaintenanceType type, LocalDate date, long km, BigDecimal cost) throws Exception{
 
         String requestBody = """
         {
@@ -120,7 +121,7 @@ public class VehicleIntegrationTest extends AbstractIntegrationTest {
 
         Long vehicleIdA = createVehicleAndGetId(tokenA);
         Long maintenanceIdA = createMaintenanceAndGetId(
-                tokenA, vehicleIdA, "OIL",
+                tokenA, vehicleIdA, MaintenanceType.OIL_CHANGE,
                 LocalDate.of(2026, 12, 10), 85000, new BigDecimal("765.00")
         );
 
@@ -212,7 +213,7 @@ public class VehicleIntegrationTest extends AbstractIntegrationTest {
         Long vehicleIdA = createVehicleAndGetId(tokenA);
 
         Long maintenanceIdA = createMaintenanceAndGetId(
-                tokenA, vehicleIdA, "TIRES",
+                tokenA, vehicleIdA, MaintenanceType.TIRES,
                 LocalDate.of(2026, 12, 16), 85000, new BigDecimal("765.00")
         );
 
@@ -229,7 +230,7 @@ public class VehicleIntegrationTest extends AbstractIntegrationTest {
         Long vehicleIdA = createVehicleAndGetId(tokenA);
 
         Long maintenanceIdA = createMaintenanceAndGetId(
-                tokenA, vehicleIdA, "Window",
+                tokenA, vehicleIdA, MaintenanceType.OTHER,
                 LocalDate.of(2026, 12, 15), 60000, new BigDecimal("765.00")
         );
 
@@ -247,23 +248,23 @@ public class VehicleIntegrationTest extends AbstractIntegrationTest {
         Long vehicleId = createVehicleAndGetId(token);
 
         createMaintenanceAndGetId(
-                token, vehicleId, "TIRES",
+                token, vehicleId, MaintenanceType.TIRES,
                 LocalDate.of(2025, 6, 10), 85000, new BigDecimal("100.00")
         );
         createMaintenanceAndGetId(
-                token, vehicleId, "OIL",
+                token, vehicleId, MaintenanceType.OIL_CHANGE,
                 LocalDate.of(2026, 3, 15), 86000, new BigDecimal("50.00")
         );
         createMaintenanceAndGetId(
-                token, vehicleId, "TIRES",
+                token, vehicleId, MaintenanceType.TIRES,
                 LocalDate.of(2025, 9, 20), 87000, new BigDecimal("200.00")
         );
         createMaintenanceAndGetId(
-                token, vehicleId, "OIL",
+                token, vehicleId, MaintenanceType.OIL_CHANGE,
                 LocalDate.of(2025, 11, 5), 88000, new BigDecimal("75.00")
         );
         createMaintenanceAndGetId(
-                token, vehicleId, "BRAKES",
+                token, vehicleId, MaintenanceType.BRAKES,
                 LocalDate.of(2026, 8, 12), 90000, new BigDecimal("300.00")
         );
 
@@ -275,7 +276,7 @@ public class VehicleIntegrationTest extends AbstractIntegrationTest {
                         .andExpect(jsonPath("$.costByYear.2025").value(375))
                         .andExpect(jsonPath("$.costByYear.2026").value(350))
                         .andExpect(jsonPath("$.costByType.TIRES").value(300))
-                        .andExpect(jsonPath("$.costByType.OIL").value(125))
+                        .andExpect(jsonPath("$.costByType.OIL_CHANGE").value(125))
                         .andExpect(jsonPath("$.costByType.BRAKES").value(300));
     }
 
@@ -333,7 +334,7 @@ public class VehicleIntegrationTest extends AbstractIntegrationTest {
 
         String requestBody = """
     {
-        "type": "OIL",
+        "type": "OIL_CHANGE",
         "description": "Oil change",
         "date": "2026-12-16",
         "km": 85000,
@@ -357,7 +358,7 @@ public class VehicleIntegrationTest extends AbstractIntegrationTest {
 
         String requestBody = """
     {
-        "type": "OIL",
+        "type": "OIL_CHANGE",
         "description": "Oil change",
         "date": "2026-12-16",
         "km": -475,
